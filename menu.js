@@ -55,11 +55,11 @@ function bill(order) {
   return { lines, food, tax, total: food + tax };
 }
 
-function findDishes(text) {
+function findDishes(text, maxPrice = Infinity) {
   const words = text.toLowerCase().split(/\s+/).filter(Boolean);
   return MENU.map((section) => ({
     ...section,
-    dishes: section.dishes.filter((dish) => words.every((word) => `${dish.name} ${dish.about}`.toLowerCase().includes(word))),
+    dishes: section.dishes.filter((dish) => dish.price <= maxPrice && words.every((word) => `${dish.name} ${dish.about}`.toLowerCase().includes(word))),
   })).filter((section) => section.dishes.length > 0);
 }
 

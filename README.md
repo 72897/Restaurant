@@ -14,7 +14,7 @@ Restaurant websites often show the menu as a PDF or a photo. On a phone it is ha
 
 ## Features
 
-- Menu search by dish or ingredient
+- Menu search by dish, ingredient or highest price
 - Order list with 5% tax and total
 - Table request that downloads a calendar entry
 - Works on phones

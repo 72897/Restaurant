@@ -23,7 +23,7 @@ function add(name, by) {
 }
 
 function drawMenu() {
-  const sections = findDishes($("search").value);
+  const sections = findDishes($("search").value, Number($("max-price").value) || Infinity);
   $("menu-list").replaceChildren(
     ...sections.map((section) =>
       make(
@@ -70,6 +70,7 @@ function drawOrder() {
 }
 
 $("search").addEventListener("input", drawMenu);
+$("max-price").addEventListener("input", drawMenu);
 $("clear").addEventListener("click", () => {
   order = {};
   localStorage.removeItem(KEY);

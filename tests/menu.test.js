@@ -20,3 +20,10 @@ test("the calendar file holds the right times", () => {
   assert.ok(file.includes("DTSTART:20261231T193000Z") && file.includes("DTEND:20261231T213000Z"));
   assert.ok(file.includes("Name: Rao\\; Asha"));
 });
+
+test("the menu can be limited to a price", () => {
+  const dishes = findDishes("", 7).flatMap((section) => section.dishes);
+  assert.ok(dishes.length > 3 && dishes.every((dish) => dish.price <= 7));
+  assert.deepEqual(findDishes("cake", 7).flatMap((section) => section.dishes.map((dish) => dish.name)), ["Chocolate cake", "Churros"]); // made with pancake mix
+  assert.deepEqual(findDishes("", 1), []);
+});
