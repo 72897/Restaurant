@@ -67,10 +67,23 @@ function drawOrder() {
   );
   $("order-total").textContent = lines.length ? `Food ${dollars(food)}, tax ${dollars(tax)}, total ${dollars(total)}` : "Nothing chosen yet.";
   $("clear").hidden = lines.length === 0;
+  $("split-form").hidden = lines.length === 0;
+
+  const { tip, people } = Object.fromEntries(new FormData($("split-form")));
+  const parts = lines.length ? splitBill(total, Number(tip), Number(people)) : null;
+  $("split-result").textContent = parts
+    ? `With ${dollars(parts.tip)} tip the bill is ${dollars(parts.total)}. ${
+        parts.shares[0] === parts.shares.at(-1)
+          ? `Everybody pays ${dollars(parts.shares[0])}.`
+          : `Everybody pays ${dollars(parts.shares.at(-1))}, and ${parts.shares.filter((share) => share === parts.shares[0]).length} of you one cent more.`
+      }`
+    : "";
 }
 
 $("search").addEventListener("input", drawMenu);
 $("max-price").addEventListener("input", drawMenu);
+$("split-form").addEventListener("input", drawOrder);
+$("split-form").addEventListener("submit", (event) => event.preventDefault());
 $("clear").addEventListener("click", () => {
   order = {};
   localStorage.removeItem(KEY);

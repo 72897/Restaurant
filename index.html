@@ -37,6 +37,11 @@
         <h2>My order</h2>
         <ul id="order-lines"></ul>
         <p id="order-total" aria-live="polite"></p>
+        <form id="split-form">
+          <label>Tip (%) <input name="tip" type="number" min="0" max="100" value="10" required /></label>
+          <label>People <input name="people" type="number" min="1" max="20" value="2" required /></label>
+        </form>
+        <p id="split-result" aria-live="polite"></p>
         <button id="clear" type="button">Clear order</button>
         <small>Show this list to your server. The page does not send orders.</small>
       </section>
@@ -66,6 +71,7 @@
     <footer>First layout by cryptograghi (Oliver Shwaba), 2021</footer>
 
     <script src="./menu.js"></script>
+    <script src="./split.js"></script>
     <script src="./main.js"></script>
   </body>
 </html>
