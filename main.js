@@ -116,5 +116,8 @@ $("links").addEventListener("click", () => {
   $("menu-button").setAttribute("aria-expanded", false);
 });
 
+const showHours = () => ($("open-now").textContent = kitchen().text);
+showHours();
+setInterval(showHours, 60_000);
 drawMenu();
 drawOrder();

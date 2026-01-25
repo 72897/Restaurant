@@ -18,6 +18,7 @@ Restaurant websites often show the menu as a PDF or a photo. On a phone it is ha
 - Order list with 5% tax and total
 - Tip and shares for a group, exact to the cent
 - Table request that downloads a calendar entry
+- Opening hours that say whether the kitchen is open now
 - Works on phones
 
 ## Built with
