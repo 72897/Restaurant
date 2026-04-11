@@ -68,6 +68,7 @@ function drawOrder() {
   $("order-total").textContent = lines.length ? `Food ${dollars(food)}, tax ${dollars(tax)}, total ${dollars(total)}` : "Nothing chosen yet.";
   $("clear").hidden = lines.length === 0;
   $("split-form").hidden = lines.length === 0;
+  $("note-label").hidden = lines.length === 0;
 
   const { tip, people } = Object.fromEntries(new FormData($("split-form")));
   const parts = lines.length ? splitBill(total, Number(tip), Number(people)) : null;
@@ -86,6 +87,8 @@ $("split-form").addEventListener("input", drawOrder);
 $("split-form").addEventListener("submit", (event) => event.preventDefault());
 $("clear").addEventListener("click", () => {
   order = {};
+  $("note").value = "";
+  localStorage.removeItem(`${KEY}-note`);
   localStorage.removeItem(KEY);
   drawOrder();
 });
@@ -116,6 +119,8 @@ $("links").addEventListener("click", () => {
   $("menu-button").setAttribute("aria-expanded", false);
 });
 
+$("note").value = localStorage.getItem(`${KEY}-note`) ?? "";
+$("note").addEventListener("input", () => localStorage.setItem(`${KEY}-note`, $("note").value));
 const showHours = () => ($("open-now").textContent = kitchen().text);
 showHours();
 setInterval(showHours, 60_000);
