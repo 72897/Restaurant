@@ -69,6 +69,7 @@ function drawOrder() {
   $("clear").hidden = lines.length === 0;
   $("split-form").hidden = lines.length === 0;
   $("note-label").hidden = lines.length === 0;
+  $("print").hidden = lines.length === 0;
 
   const { tip, people } = Object.fromEntries(new FormData($("split-form")));
   const parts = lines.length ? splitBill(total, Number(tip), Number(people)) : null;
@@ -84,6 +85,7 @@ function drawOrder() {
 $("search").addEventListener("input", drawMenu);
 $("max-price").addEventListener("input", drawMenu);
 $("split-form").addEventListener("input", drawOrder);
+$("print").addEventListener("click", () => window.print());
 $("split-form").addEventListener("submit", (event) => event.preventDefault());
 $("clear").addEventListener("click", () => {
   order = {};

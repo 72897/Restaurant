@@ -187,3 +187,22 @@ footer {
 [hidden] {
   display: none !important;
 }
+
+@media print {
+  body {
+    background: white;
+  }
+
+  nav,
+  header,
+  footer,
+  button,
+  small,
+  main > :not(#order) {
+    display: none !important;
+  }
+
+  #order {
+    padding: 0;
+  }
+}
