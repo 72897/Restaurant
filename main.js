@@ -95,6 +95,20 @@ $("clear").addEventListener("click", () => {
   drawOrder();
 });
 
+$("budget-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const meal = suggestMeal(Number(new FormData(event.target).get("budget")));
+  if (!meal) {
+    $("budget-note").textContent = "That is not enough for a drink, a dish and a dessert.";
+    return;
+  }
+  const names = meal.map((dish) => dish.name);
+  $("budget-note").replaceChildren(
+    `${names.join(", ")}. `,
+    make("button", { type: "button", textContent: "Add to my order", onclick: () => names.forEach((name) => add(name, 1)) })
+  );
+});
+
 $("table-form").addEventListener("submit", (event) => {
   event.preventDefault();
   const form = Object.fromEntries(new FormData(event.target));

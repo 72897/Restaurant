@@ -16,6 +16,7 @@ Restaurant websites often show the menu as a PDF or a photo. On a phone it is ha
 
 - Menu search by dish, ingredient or highest price
 - Order list with 5% tax and total
+- A suggestion for a whole meal within a budget
 - Tip and shares for a group, exact to the cent
 - Table request that downloads a calendar entry
 - Opening hours that say whether the kitchen is open now

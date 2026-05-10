@@ -32,6 +32,11 @@
       <input id="search" type="search" aria-label="Search the menu" placeholder="Search a dish or an ingredient" />
       <input id="max-price" type="number" min="1" aria-label="Highest price in dollars" placeholder="Highest price in dollars" />
       <p id="no-dish" hidden>No dish matches.</p>
+      <form id="budget-form">
+        <label>I want to spend at most ($) <input name="budget" type="number" min="1" value="35" required /></label>
+        <button>Choose for me</button>
+      </form>
+      <p id="budget-note" role="status"></p>
       <div id="menu-list"></div>
 
       <section class="card" id="order">

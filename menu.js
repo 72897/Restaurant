@@ -63,6 +63,15 @@ function findDishes(text, maxPrice = Infinity) {
   })).filter((section) => section.dishes.length > 0);
 }
 
+/** One drink, one dish and one dessert that cost at most the budget, tax included. */
+function suggestMeal(budget, random = Math.random) {
+  const [drinks, food, desserts] = MENU.map((section) => section.dishes);
+  const meals = drinks
+    .flatMap((drink) => food.flatMap((dish) => desserts.map((dessert) => [drink, dish, dessert])))
+    .filter((meal) => bill(Object.fromEntries(meal.map(({ name }) => [name, 1]))).total <= budget);
+  return meals.length ? meals[Math.floor(random() * meals.length)] : null;
+}
+
 /** A calendar file for a table booked for two hours. */
 function calendarFile({ name, guests, start }, now = new Date()) {
   const stamp = (date) => date.toISOString().replace(/[-:]|\.\d{3}/g, "");
@@ -84,4 +93,4 @@ function calendarFile({ name, guests, start }, now = new Date()) {
   ].join("\r\n");
 }
 
-if (typeof module !== "undefined") module.exports = { MENU, DISHES, bill, findDishes, calendarFile };
+if (typeof module !== "undefined") module.exports = { MENU, DISHES, bill, findDishes, suggestMeal, calendarFile };

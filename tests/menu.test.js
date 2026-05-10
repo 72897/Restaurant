@@ -27,3 +27,13 @@ test("the menu can be limited to a price", () => {
   assert.deepEqual(findDishes("cake", 7).flatMap((section) => section.dishes.map((dish) => dish.name)), ["Chocolate cake", "Churros"]); // made with pancake mix
   assert.deepEqual(findDishes("", 1), []);
 });
+
+test("a suggested meal has three courses and stays in the budget", () => {
+  const { suggestMeal } = require("../menu");
+  for (let i = 0; i < 100; i++) {
+    const meal = suggestMeal(30);
+    assert.equal(meal.length, 3);
+    assert.ok(bill(Object.fromEntries(meal.map((dish) => [dish.name, 1]))).total <= 30);
+  }
+  assert.equal(suggestMeal(10), null);
+});
