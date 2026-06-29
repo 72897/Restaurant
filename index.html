@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Menu, order total and table planning for Garcia Tavern." />
+    <link rel="stylesheet" href="./style.css" />
+    <title>Garcia Tavern</title>
+  </head>
+  <body>
+    <nav>
+      <button id="menu-button" type="button" aria-expanded="false" aria-controls="links">Menu</button>
+      <ul id="links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#order">My order</a></li>
+        <li><a href="#table">Table</a></li>
+        <li><a href="#story">Our story</a></li>
+        <li><a href="tel:111-111-111">Call us</a></li>
+      </ul>
+    </nav>
+
+    <header id="home">
+      <img src="https://i.ibb.co/WK9hkx8/Garcia-Tavern-logos-transparent.png" alt="Garcia Tavern, where food meets passion" width="200" height="200" />
+      <h1>Stunning food, amazing quality</h1>
+      <p>Let us host your next special occasion</p>
+    </header>
+
+    <main>
+      <h2 id="menu">Menu</h2>
+      <input id="search" type="search" aria-label="Search the menu" placeholder="Search a dish or an ingredient" />
+      <p id="no-dish" hidden>No dish matches.</p>
+      <div id="menu-list"></div>
+
+      <section class="card" id="order">
+        <h2>My order</h2>
+        <ul id="order-lines"></ul>
+        <p id="order-total" aria-live="polite"></p>
+        <button id="clear" type="button">Clear order</button>
+        <small>Show this list to your server. The page does not send orders.</small>
+      </section>
+
+      <section class="card" id="table">
+        <h2>Plan a table</h2>
+        <form id="table-form">
+          <label>Name <input name="name" required maxlength="60" autocomplete="name" /></label>
+          <label>Guests <input name="guests" type="number" min="1" max="20" value="2" required /></label>
+          <label>Date <input name="date" type="date" required /></label>
+          <label>Time <input name="time" type="time" min="12:00" max="22:00" value="19:30" required /></label>
+          <button>Save to my calendar</button>
+        </form>
+        <p id="table-note" role="status"></p>
+      </section>
+
+      <section class="card" id="story">
+        <h2>Our story</h2>
+        <p>Garcia Tavern is a made up restaurant for this practice project. The kitchen serves Mexican favourites next to a few classics from the grill.</p>
+        <div class="photos">
+          <img src="https://i.ibb.co/QCxY7FT/michael-discenza-Mxfcoxyc-H-Y-unsplash.jpg" alt="" loading="lazy" />
+          <img src="https://i.ibb.co/q1HKkyL/ella-olsson-4d-Qia-WKi-L-Y-unsplash.jpg" alt="" loading="lazy" />
+          <img src="https://i.ibb.co/rsxRJMX/oscar-nord-5-CPn8-NE2-Tc-unsplash.jpg" alt="" loading="lazy" />
+        </div>
+      </section>
+    </main>
+    <footer>First layout by cryptograghi (Oliver Shwaba), 2021</footer>
+
+    <script src="./menu.js"></script>
+    <script src="./main.js"></script>
+  </body>
+</html>
