@@ -1,0 +1,46 @@
+# Garcia Tavern
+
+A restaurant website with a searchable menu, an order total and table booking.
+
+## The problem it solves
+
+Restaurant websites often show the menu as a PDF or a photo. On a phone it is hard to read, cannot be searched and does not show what the meal will cost.
+
+**What users run into**
+
+- Guests zoom around a PDF to find one dish
+- The total with tax is a surprise
+- A booking by phone is easily forgotten
+
+## Features
+
+- Menu search by dish or ingredient
+- Order list with 5% tax and total
+- Table request that downloads a calendar entry
+- Works on phones
+
+## Built with
+
+- HTML, CSS and JavaScript, no libraries
+
+## Run it locally
+
+```bash
+git clone https://github.com/72897/Restaurant.git
+cd Restaurant
+npx serve .
+```
+
+Then open the address it prints. There is nothing to install or build.
+
+Tests: `node --test`
+
+## Good to know
+
+Garcia Tavern is made up. Orders and bookings stay on your device and are not sent anywhere.
+
+First layout by cryptograghi (Oliver Shwaba), 2021.
+
+## Author
+
+Kunal Singh, [github.com/72897](https://github.com/72897)
