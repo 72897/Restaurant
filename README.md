@@ -26,15 +26,11 @@ Restaurant websites often show the menu as a PDF or a photo. On a phone it is ha
 
 - HTML, CSS and JavaScript, no libraries
 
-## Run it locally
+## How to run it
 
-```bash
-git clone https://github.com/72897/Restaurant.git
-cd Restaurant
-npx serve .
-```
+1. On this page, click the green **Code** button, then **Download ZIP**. Extract the ZIP file.
 
-Then open the address it prints. There is nothing to install or build.
+2. Open the extracted folder and double-click `index.html`. It opens in your browser. Nothing has to be installed.
 
 Tests: `node --test`
 
